@@ -117,8 +117,8 @@ public class ExpenseTrackerApp {
         }
 
         System.out.println("\n1. View Transactions");
-        System.out.println("2. Add Sample Income");
-        System.out.println("3. Add Sample Expense");
+        System.out.println("2. Add Income");
+        System.out.println("3. Add Expense");
         System.out.println("4. Delete Transaction by ID");
         System.out.println("5. Save & Logout");
         System.out.print("Choose an option: ");
@@ -132,18 +132,46 @@ public class ExpenseTrackerApp {
                 break;
             case "2": {
                 int nextId = currentUser.getTransactions().size() + 1;
-                Category cat = new Category(1, "Allowance", "Income", 0.0);
-                Income inc = new Income(nextId, LocalDate.now(), 500.0, "Allowance", cat, "Family", false);
+                System.out.println("Category Name (e.g., Allowance, Salary): ");
+                String catName = scanner.nextLine().trim();
+                System.out.print ("Amount(RM): ");
+                double amount = Double.parseDouble(scanner.nextLine().trim());
+                System.out.print("Description: ");
+                String desc = scanner.nextLine().trim();
+                System.out.print("Source (e.g., Family, Company): ");
+                String source = scanner.nextLine().trim();
+                System.out.print("Is Recurring? (true/false): ");
+                boolean isRecurring = Boolean.parseBoolean(scanner.nextLine().trim());
+                
+                Category cat = new Category(1, catName ,"income", 0.0);
+                Income inc = new Income(nextId, LocalDate.now(), amount, desc, cat, source , isRecurring);
                 currentUser.addTransaction(inc);
-                System.out.println("Added sample income.");
+                System.out.println("income added successfully");
                 break;
             }
             case "3": {
                 int nextId = currentUser.getTransactions().size() + 1;
-                Category cat = new Category(2, "Food & Dining", "Expense", 500.0);
-                Expense exp = new Expense(nextId, LocalDate.now(), 25.0, "Lunch", cat, "QR", "Cafe", true);
+                
+                System.out.print("Category Name (e.g., Food, Transport): ");
+                String catName = scanner.nextLine().trim();
+                System.out.print("Category Budget Limit (RM): ");
+                double catBudget = Double.parseDouble(scanner.nextLine().trim());
+                System.out.print("Amount (RM): ");
+                double amount = Double.parseDouble(scanner.nextLine().trim());
+                System.out.print("Description: ");
+                String desc = scanner.nextLine().trim();
+                System.out.print("Payment Method (e.g., Cash, QR, Card): ");
+                String paymentMethod = scanner.nextLine().trim();
+                System.out.print("Merchant / Place: ");
+                String merchant = scanner.nextLine().trim();
+                System.out.print("Is Essential? (true/false): ");
+                boolean isEssential = Boolean.parseBoolean(scanner.nextLine().trim());
+                
+                Category cat = new Category(2, catName, "Expense", catBudget);
+                Expense exp = new Expense(nextId, LocalDate.now(), amount, desc, cat, paymentMethod, merchant, isEssential);
                 currentUser.addTransaction(exp);
-                System.out.println("Added sample expense.");
+                System.out.println("Expense added successfully!");
+                
                 if (cat.isOverBudget(exp.getAmount())) {
                     System.out.println("[!] Category budget warning: " + cat.getCategoryName());
                 }

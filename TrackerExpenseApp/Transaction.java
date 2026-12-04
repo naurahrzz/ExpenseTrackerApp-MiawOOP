@@ -46,7 +46,7 @@ public class Transaction {
     }
     
     public String getDetails(){
-        return "Description: " + description + ", Amount:RM  " + amount + ", Date: " + date;
+        return "ID: " + transactionId + "| Description: " + description + ", Amount: RM" + amount + ", Date: " + date;
     }
     
     public String toFileString(){
