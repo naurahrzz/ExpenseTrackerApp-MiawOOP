@@ -5,10 +5,9 @@
 package TrackerExpenseApp;
 import java.util.ArrayList;
 /**
- *
+ * Represents a system user with account credentials, budget settings, and transactions.
  * @author Naurah Rahayu
  */
-//
 public class User {
     private int userId;
     private String username;
