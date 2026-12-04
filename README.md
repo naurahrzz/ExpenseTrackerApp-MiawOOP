@@ -7,7 +7,7 @@ Expense Tracker Application (Object-Oriented Programming Project) - Group Miaw
 1. Naurah Rizqina Rahayu (Matric No: 2520354)
 2. Anis Maisarah (GitHub: `anisxmysrh` | Matric No: 2420620)
 3. Sahira Zeba Tawfiqa (GitHub: `sahirazeba` | Matric No: 2516710)
-4. 
+4. Nurul Fatihah Liyana (GitHub: `fatihahlyna` | Matric No: 2614836)
 
 ## Project Description
 A console-based Java application built using Object-Oriented Programming (OOP) principles to help users track daily income and expenses, monitor monthly budgets, and manage transaction records persistently using file handling (`users.txt` and `transactions.txt`).
